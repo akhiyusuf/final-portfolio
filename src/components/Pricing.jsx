@@ -62,24 +62,9 @@ export function Pricing() {
 
   return (
     <section id="pricing" className="py-24 relative overflow-visible">
-      {/* Background 3D Object - Beautifully integrated and closer to the header text */}
-      <motion.img 
-        src="/pricing-art-3d.png" 
-        alt="Abstract 3D Crystal" 
-        animate={{ 
-          y: [-8, 8, -10], 
-          rotate: [0, 8, -8, 0],
-          scale: [1, 1.02, 0.98, 1]
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-16 right-4 md:right-[15%] lg:right-[20%] w-[100px] h-[100px] md:w-[220px] md:h-[220px] object-contain opacity-90 z-20 pointer-events-none drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]" 
-      />
 
-      <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-10 relative z-10 px-2 md:px-0">
+      <div className="mb-12 md:mb-20 flex flex-col gap-10 relative z-50 px-2 md:px-0">
         <div className="max-w-xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase tracking-[0.2em] font-mono text-muted mb-6">
-            Engagement Model
-          </div>
           <h2 className="text-4xl md:text-5xl font-display font-medium tracking-tight mb-6">
             The Iron <span className="text-muted">Triangle.</span>
           </h2>
@@ -89,15 +74,15 @@ export function Pricing() {
         </div>
 
         {/* Dropdown Selector for Skills - More compact and beautifully detailed */}
-        <div className="relative z-30 w-full max-w-[240px] md:max-w-[280px]">
+        <div className="relative z-50 w-[220px] md:w-[280px]">
           <label className="text-[10px] font-mono text-muted uppercase tracking-widest mb-3 block">Select Service</label>
           <button 
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="w-full double-bezel text-left group relative cursor-pointer"
+            className="w-full text-left group relative cursor-pointer"
           >
-            <div className="double-bezel-inner px-5 py-3.5 flex items-center justify-between bg-black/80 backdrop-blur-3xl group-hover:bg-white/[0.08] transition-all duration-300">
-              <span className="font-mono text-xs tracking-wide text-white">{activeSkill.name}</span>
-              <ChevronDown className={`w-3.5 h-3.5 text-muted group-hover:text-white transition-all duration-300 ${dropdownOpen ? "rotate-180 text-white" : ""}`} />
+            <div className="px-5 py-3.5 rounded-full flex items-center justify-between bg-white text-black transition-all duration-300">
+              <span className="font-mono text-xs tracking-wide font-medium">{activeSkill.name}</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-all duration-300 ${dropdownOpen ? "rotate-180" : ""}`} />
             </div>
           </button>
           
@@ -108,20 +93,20 @@ export function Pricing() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute top-full left-0 right-0 mt-2 double-bezel bg-black/95 backdrop-blur-3xl z-40 shadow-2xl"
+                className="absolute top-full left-0 right-0 mt-2 bg-white z-50 shadow-2xl rounded-2xl overflow-hidden"
               >
-                <div className="double-bezel-inner py-1.5 flex flex-col">
+                <div className="py-1.5 flex flex-col bg-white">
                   {skills.map(skill => (
                     <button
                       key={skill.id}
                       onClick={() => { setActiveSkillId(skill.id); setDropdownOpen(false); }}
-                      className={`px-5 py-3 text-left hover:bg-white/5 transition-all duration-200 flex items-center justify-between group cursor-pointer`}
+                      className={`px-5 py-3 text-left hover:bg-black/5 transition-all duration-200 flex items-center justify-between group cursor-pointer text-black`}
                     >
-                      <span className={`font-mono text-xs tracking-wide transition-colors ${activeSkillId === skill.id ? "text-white font-medium" : "text-muted group-hover:text-white/80"}`}>
+                      <span className={`font-mono text-xs tracking-wide transition-colors ${activeSkillId === skill.id ? "font-bold" : "text-black/70 group-hover:text-black"}`}>
                         {skill.name}
                       </span>
                       {activeSkillId === skill.id && (
-                        <div className="w-1 h-1 rounded-full bg-white shadow-[0_0_10px_white]" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-black" />
                       )}
                     </button>
                   ))}
@@ -132,8 +117,8 @@ export function Pricing() {
         </div>
       </div>
 
-      {/* Pricing Cards Container - Grid list (vertically stacked on mobile, 3-columns on desktop) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-12 md:mt-0 w-full">
+      {/* Pricing Cards Container - Bento Grid (vertically stacked on mobile, 2-columns on desktop) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mt-12 md:mt-0 w-full relative z-10">
         {baseStrategies.map((strat, i) => {
           const Icon = strat.icon
           const isActive = activeStrategyId === strat.id
@@ -143,10 +128,19 @@ export function Pricing() {
             <div
               key={strat.id}
               onClick={() => setActiveStrategyId(strat.id)}
-              className={`w-full cursor-pointer transition-all duration-500 ${isActive ? 'scale-[0.99] md:scale-105 md:z-10 opacity-100' : 'opacity-85 md:scale-100 md:opacity-50 md:hover:opacity-100'}`}
+              className={`w-full cursor-pointer transition-all duration-500 ${strat.id === 'premium' ? 'md:col-span-2' : 'md:col-span-1'} ${isActive ? 'scale-[0.99] md:scale-[1.02] md:z-20' : 'md:scale-100 md:z-10'} relative`}
             >
-              <div className={`double-bezel h-auto md:h-full transition-all duration-500 ${isActive ? "shadow-[0_20px_50px_rgba(255,255,255,0.05)]" : ""}`}>
-                <div className={`double-bezel-inner h-full p-8 md:p-10 bg-gradient-to-br ${isActive ? strat.activeColor : "from-white/[0.03] to-white/[0.01]"} backdrop-blur-3xl relative overflow-hidden group transition-all duration-500 flex flex-col justify-between min-h-[380px] md:min-h-[440px]`}>
+              {strat.id === 'premium' && (
+                <motion.img 
+                  src="/pricing-art-3d.png" 
+                  alt="Abstract 3D Crystal" 
+                  animate={{ y: [-15, 15, -15], rotate: [0, 15, 0] }}
+                  transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute -top-20 -right-4 md:-right-12 md:-top-48 w-[150px] h-[150px] md:w-[400px] md:h-[400px] object-contain opacity-100 z-30 pointer-events-none will-change-transform" 
+                />
+              )}
+              <div className={`double-bezel h-auto md:h-full transition-all duration-500 ${isActive ? "shadow-[0_20px_50px_rgba(255,255,255,0.05)] grayscale-0" : "grayscale hover:grayscale-0"}`}>
+                <div className={`double-bezel-inner h-full p-8 md:p-10 bg-gradient-to-br ${isActive ? strat.activeColor : "from-white/[0.03] to-white/[0.01]"} backdrop-blur-md relative overflow-hidden group transition-all duration-500 flex flex-col justify-between ${strat.id === 'premium' ? 'min-h-[380px] md:min-h-[400px]' : 'min-h-[380px] md:min-h-[440px]'}`}>
                   
                   <div>
                     <div className={`w-11 h-11 rounded-full border flex items-center justify-center mb-8 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isActive ? "border-white/30 bg-white/10 scale-105 shadow-[0_0_20px_rgba(255,255,255,0.1)]" : "border-white/10 bg-white/5"}`}>

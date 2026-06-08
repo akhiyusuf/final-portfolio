@@ -33,7 +33,7 @@ function App() {
             y: ["0%", "-10%", "5%", "0%"],
           }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-1/4 -left-1/4 w-[50vw] h-[50vw] bg-emerald-900/10 rounded-full blur-[120px]" 
+          className="absolute -top-1/4 -left-1/4 w-[50vw] h-[50vw] bg-[radial-gradient(circle,rgba(2,44,34,0.3)_0%,transparent_60%)] rounded-full will-change-transform" 
         />
         <motion.div 
           animate={{ 
@@ -41,7 +41,7 @@ function App() {
             y: ["0%", "10%", "-10%", "0%"],
           }}
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-indigo-900/10 rounded-full blur-[120px]" 
+          className="absolute -bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-[radial-gradient(circle,rgba(49,46,129,0.3)_0%,transparent_60%)] rounded-full will-change-transform" 
         />
         <motion.div 
           animate={{ 
@@ -49,7 +49,7 @@ function App() {
             opacity: [0.3, 0.5, 0.3],
           }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-purple-900/5 rounded-full blur-[150px]" 
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-[radial-gradient(circle,rgba(88,28,135,0.15)_0%,transparent_60%)] rounded-full will-change-transform" 
         />
       </div>
 
@@ -80,7 +80,7 @@ function Navbar() {
       {/* Floating Header */}
       <header className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-6 bg-transparent">
         <div className="mx-auto max-w-7xl">
-          <div className="double-bezel backdrop-blur-xl">
+          <div className="double-bezel backdrop-blur-md">
             <div className="double-bezel-inner px-6 md:px-8 py-4 flex items-center justify-between">
               {/* Logo text placeholder */}
               <a href="#" className="flex items-center gap-2 group">
@@ -132,10 +132,10 @@ function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-background/98 backdrop-blur-2xl z-40 md:hidden flex flex-col justify-center px-8"
+            className="fixed inset-0 bg-background/98 backdrop-blur-lg z-40 md:hidden flex flex-col justify-center px-8"
           >
             {/* Ambient subtle glow inside drawer */}
-            <div className="absolute top-1/4 left-1/4 w-[60vw] h-[60vw] bg-emerald-900/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/4 left-1/4 w-[60vw] h-[60vw] bg-[radial-gradient(circle,rgba(2,44,34,0.3)_0%,transparent_60%)] rounded-full pointer-events-none" />
             
             <nav className="flex flex-col gap-8 relative z-10">
               <span className="text-[10px] font-mono text-muted uppercase tracking-widest block mb-4">Navigation</span>

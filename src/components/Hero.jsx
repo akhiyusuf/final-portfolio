@@ -19,9 +19,9 @@ export function Hero() {
     >
       <motion.div 
         style={{ y, opacity }}
-        className="w-full flex flex-col md:flex-row items-center justify-between gap-16"
+        className="w-full flex flex-col md:flex-row items-center justify-between gap-16 relative"
       >
-        <div className="flex-1 space-y-8">
+        <div className="flex-1 space-y-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -65,23 +65,13 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="flex-1 w-full max-w-xs md:max-w-lg aspect-square mx-auto mt-12 md:mt-0">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full relative group flex items-center justify-center"
-          >
-            {/* 3D Object */}
-            <motion.img 
-              src="/hero-art-3d.png" 
-              alt="Abstract 3D Art" 
-              animate={{ y: [-20, 20, -20], rotate: [-4, 4, -4] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[110%] h-[110%] md:w-[120%] md:h-[120%] max-w-none object-contain z-20 drop-shadow-[0_0_20px_rgba(0,0,0,0.5)] md:drop-shadow-[0_0_50px_rgba(0,0,0,0.8)] pointer-events-none" 
-            />
-          </motion.div>
-        </div>
+        <motion.img 
+          src="/hero-art-3d.png" 
+          alt="Abstract 3D Art" 
+          animate={{ y: [-15, 15, -15], rotate: [0, 15, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-20 -right-4 md:-right-12 md:-top-48 w-[150px] h-[150px] md:w-[400px] md:h-[400px] object-contain opacity-100 z-30 pointer-events-none will-change-transform" 
+        />
       </motion.div>
     </section>
   )

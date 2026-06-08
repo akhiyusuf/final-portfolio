@@ -94,7 +94,7 @@ export function Work() {
             className={`${project.span} min-w-[85vw] md:min-w-0 snap-center shrink-0 group cursor-pointer`}
           >
             <div className="double-bezel h-full w-full group">
-              <div className={`double-bezel-inner h-full w-full p-8 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[400px] ${project.theme} backdrop-blur-3xl relative overflow-hidden transition-colors duration-500 hover:bg-white/[0.08]`}>
+              <div className={`double-bezel-inner h-full w-full p-8 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[400px] ${project.theme} backdrop-blur-md relative overflow-hidden transition-colors duration-500 hover:bg-white/[0.08]`}>
                 
                 <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-700 mix-blend-screen" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
